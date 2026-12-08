@@ -11,3 +11,6 @@ Scripts used by the **Yuvi** loader. Names/credits rebranded to `yuvi`.
 | `lua/fly-r15-mobile.lua` | R15 fly (mobile) |
 
 Raw URLs: `https://raw.githubusercontent.com/dantesingh2001-boop/yuvi-scripts/main/lua/<file>`
+
+`lua/misc-pastefy.lua` is the (obfuscated, WeAreDevs) blob the loader used to pull
+from `pastefy.app/FDEzlLQa` — moved here so nothing points at a third-party paste.
