@@ -14,3 +14,9 @@ Raw URLs: `https://raw.githubusercontent.com/dantesingh2001-boop/yuvi-scripts/ma
 
 `lua/misc-pastefy.lua` is the (obfuscated, WeAreDevs) blob the loader used to pull
 from `pastefy.app/FDEzlLQa` — moved here so nothing points at a third-party paste.
+
+## builds
+| file | notes |
+|---|---|
+| `builds/YUVI_OFFLINE.lua` | all scripts embedded, no network, no password gate |
+| `builds/YUVI_LINKED.lua` | same build, pulls the 6 scripts from this repo |
