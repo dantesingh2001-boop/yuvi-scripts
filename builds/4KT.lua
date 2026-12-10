@@ -408,12 +408,16 @@ local function run()
 		boom("payload integrity check failed")
 	end
 
-	local chunk, err = loadstring(packed, "=4KT")
-	if type(chunk) ~= "function" and type(load) == "function" then
-		chunk, err = load(packed, "=4KT")
+	-- some executors only expose one of these, and a few hide loadstring
+	local compile = loadstring or load
+		or (type(debug) == "table" and (debug.loadstring or debug.load))
+		or rawget(_G, "loadstring")
+	if type(compile) ~= "function" then
+		boom("this executor has loadstring / load disabled")
 	end
-	if type(chunk) ~= "function" then
-		boom("compile failed: " .. tostring(err))
+	local okC, chunk = pcall(compile, packed, "=4KT")
+	if not okC or type(chunk) ~= "function" then
+		boom("compile failed: " .. tostring(okC and "no function returned" or chunk))
 	end
 	local size = #packed
 	packed = nil
