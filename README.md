@@ -27,3 +27,18 @@ Load it with:
 ```lua
 loadstring(game:HttpGet("https://raw.githubusercontent.com/dantesingh2001-boop/yuvi-scripts/master/builds/4KT.lua"))()
 ```
+
+## lua/tools (mirrored for the angoor section)
+The angoor build used to pull these from third-party hosts at click time. They are
+mirrored here so the build's own fetch shim can serve them (raw.githubusercontent.com
+/dantesingh2001-boop is the only non-Roblox host it allows):
+
+| file | used by |
+|---|---|
+| `lua/tools/f3x.lua` | F3X building tools |
+| `lua/tools/wallwalker.lua` | wall walk |
+| `lua/tools/console.lua` | console |
+| `lua/tools/dexplusplus.lua`, `lua/tools/dex.lua` | Dex explorer |
+| `lua/tools/simplespy.lua` | SimpleSpy remote spy |
+| `lua/tools/audiologger.lua`, `lua/tools/animationlogger.lua` | loggers |
+| `lua/tools/cobalt.luau` | Cobalt |
