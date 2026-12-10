@@ -42,3 +42,16 @@ mirrored here so the build's own fetch shim can serve them (raw.githubuserconten
 | `lua/tools/simplespy.lua` | SimpleSpy remote spy |
 | `lua/tools/audiologger.lua`, `lua/tools/animationlogger.lua` | loggers |
 | `lua/tools/cobalt.luau` | Cobalt |
+
+## powder: beacon / remote control removed
+The powder build identified script users by playing an obscure animation at a
+signature speed on your own character (Core priority, weight 0.005), and accepted
+freeze / ban style commands encoded in the same channel. Neutralised in the build:
+
+| function | now |
+|---|---|
+| `maintainLocalScriptBeacon` | returns immediately - nothing is broadcast, so no other copy can spot this client |
+| `inspectPlayerBeaconTracks` | returns nil - no player is classified as a script user (no tags, no "users online" list) |
+| `handleIncomingOwnerCommand` | returns immediately - no remote command is applied |
+| `checkSavedBanState` | returns false - a ban written by another client cannot lock this one |
+| `applyOwnerFreezeState` | freeze requests are ignored |
