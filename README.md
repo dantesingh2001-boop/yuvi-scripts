@@ -18,5 +18,12 @@ from `pastefy.app/FDEzlLQa` — moved here so nothing points at a third-party pa
 ## builds
 | file | notes |
 |---|---|
-| `builds/YUVI_OFFLINE.lua` | all scripts embedded, no network, no password gate |
-| `builds/YUVI_LINKED.lua` | same build, pulls the 6 scripts from this repo |
+| `builds/4KT.lua` | **the one to load** - welder + powder + angoor in a single file, base64 payload |
+| `builds/YUVI_OFFLINE.lua` | old offline build: all scripts embedded, no network, no password gate |
+| `builds/YUVI_LINKED.lua` | old build, pulls the 6 scripts from this repo |
+
+Load it with:
+
+```lua
+loadstring(game:HttpGet("https://raw.githubusercontent.com/dantesingh2001-boop/yuvi-scripts/master/builds/4KT.lua"))()
+```
